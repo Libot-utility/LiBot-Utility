@@ -39,7 +39,8 @@
       "slug": "typing-speed-test",
       "name_cs": "Test rychlosti psaní (WPM)",
       "subdomain": "psani.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/typing-speed-test/"
     },
     {
       "id": "06",
@@ -53,7 +54,8 @@
       "slug": "qr-code-generator",
       "name_cs": "Generátor QR kódů",
       "subdomain": "qr.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/qr-code-generator/"
     },
     {
       "id": "08",
@@ -75,13 +77,15 @@
       "slug": "email-validator",
       "name_cs": "Validátor e-mailových adres",
       "subdomain": "email.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/email-validator/"
     }
   ],
   "notes": [
     "HUB and first calculator are committed; production publishing awaits enabling GitHub Pages with GitHub Actions and DNS/HTTPS verification.",
     "Remaining tools are planned; each will be moved into its own repository when repository creation is available.",
     "Tool 04 password generator implemented locally with Web Crypto API; no password transmission or storage.",
-    "Tool 09 fuel cost calculator implemented in-browser; scenario estimate only."
+    "Tool 09 fuel cost calculator implemented in-browser; scenario estimate only.",
+    "Tools 05, 07 and 10 added as browser-side MVP pages; verify runtime and accessibility before production promotion."
   ]
 }
