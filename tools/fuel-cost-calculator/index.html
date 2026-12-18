@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spočítejte spotřebu paliva, náklady na jednu cestu a odhad ročních výdajů podle vzdálenosti, spotřeby a ceny paliva.">
+<link rel="canonical" href="https://libot.info/tools/fuel-cost-calculator/">
+<title>Kalkulačka nákladů na palivo | Libot.info</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#2b405b;--text:#eef4ff;--muted:#a9b8ce;--accent:#65d6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d3b53,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:26px 20px 60px}a{color:var(--accent)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;font-size:1.2rem;text-decoration:none}
+.tag{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 8px}p,.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.panel{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.field{margin:16px 0}.field label{display:block;font-weight:650;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1525;color:var(--text);font:inherit}
+.field small{display:block;color:var(--muted);margin-top:5px}.result{padding:13px 0;border-bottom:1px solid var(--line)}.result:last-child{border:0}.result span{display:block;color:var(--muted);font-size:.9rem}.result strong{font-size:1.45rem}.highlight strong{color:var(--accent)}
+button{border:0;border-radius:10px;padding:11px 15px;background:#263b55;color:var(--text);font-weight:750;cursor:pointer}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.notice{padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:18px;color:var(--muted);font-size:.9rem}.content{margin-top:28px}.content h2{margin-top:28px}.content li{color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:.86rem}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.wrap{padding:20px 15px 40px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="/">libot.info</a><a href="/">← Všechny nástroje</a></header>
+<main>
+<div class="tag">Nástroj 09 · Doprava</div>
+<h1>Kalkulačka nákladů na palivo</h1>
+<p>Odhadněte množství spotřebovaného paliva a cenu jedné cesty i pravidelného cestování.</p>
+<div class="layout">
+<section class="panel">
+<h2>Parametry cesty</h2>
+<div class="field"><label for="distance">Vzdálenost jedním směrem (km)</label><input id="distance" type="number" min="0" step="0.1" value="25"></div>
+<div class="field"><label for="consumption">Průměrná spotřeba (l / 100 km)</label><input id="consumption" type="number" min="0" step="0.1" value="6.5"></div>
+<div class="field"><label for="price">Cena paliva (Kč / litr)</label><input id="price" type="number" min="0" step="0.1" value="38"></div>
+<div class="field"><label for="trips">Počet takových cest za měsíc</label><input id="trips" type="number" min="0" step="1" value="20"></div>
+<div class="field"><label><input id="roundtrip" type="checkbox" checked> Počítat cestu tam i zpět</label></div>
+<div class="actions"><button id="reset" type="button">Obnovit příklad</button><button id="print" type="button">Tisk / uložit PDF</button></div>
+</section>
+<section class="panel" aria-live="polite">
+<h2>Výsledek výpočtu</h2>
+<div class="result"><span>Délka započítané cesty</span><strong id="total-distance">—</strong></div>
+<div class="result"><span>Spotřebované palivo na cestu</span><strong id="fuel-trip">—</strong></div>
+<div class="result highlight"><span>Náklady na jednu cestu</span><strong id="cost-trip">—</strong></div>
+<div class="result"><span>Měsíční náklady</span><strong id="cost-month">—</strong></div>
+<div class="result"><span>Roční náklady</span><strong id="cost-year">—</strong></div>
+</section>
+</div>
+<div class="notice"><strong>Metodika:</strong> palivo (l) = vzdálenost (km) × spotřeba (l/100 km) ÷ 100. Náklady = spotřebované litry × cena za litr. Roční odhad předpokládá stejný počet cest každý měsíc.</div>
+<section class="content">
+<h2>Jak výpočet používat</h2>
+<p>Zadejte vzdálenost jedním směrem, průměrnou spotřebu vozidla a aktuální cenu paliva. Pokud se pravidelně vracíte na výchozí místo, ponechte zaškrtnutou cestu tam i zpět. Počet cest za měsíc slouží k odhadu pravidelných výdajů.</p>
+<h2>Co výsledek nezahrnuje</h2>
+<ul><li>Kolísání spotřeby podle rychlosti, počasí, zatížení a dopravní situace.</li><li>Parkovné, mýtné, servis, pneumatiky ani opotřebení vozidla.</li><li>Změny ceny paliva v průběhu roku.</li></ul>
+<p>Jde o orientační kalkulaci, nikoli o přesnou předpověď skutečných nákladů. Pro srovnání tras používejte stejné vstupní předpoklady.</p>
+</section>
+</main>
+<footer><a href="/">Libot.info</a> · Výpočty probíhají přímo ve vašem prohlížeči.</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(n);const dec=n=>new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:2}).format(n);
+function calc(){const d=Number($('distance').value),c=Number($('consumption').value),p=Number($('price').value),t=Number($('trips').value);const ok=[d,c,p,t].every(Number.isFinite)&&d>=0&&c>=0&&p>=0&&t>=0;const ids=['total-distance','fuel-trip','cost-trip','cost-month','cost-year'];if(!ok){ids.forEach(x=>$(x).textContent='Zkontrolujte vstupy');return}
+const km=d*($('roundtrip').checked?2:1),litres=km*c/100,cost=litres*p,month=cost*t;$(ids[0]).textContent=dec(km)+' km';$(ids[1]).textContent=dec(litres)+' l';$(ids[2]).textContent=money(cost);$(ids[3]).textContent=money(month);$(ids[4]).textContent=money(month*12)}
+['distance','consumption','price','trips','roundtrip'].forEach(x=>$(x).addEventListener('input',calc));$('reset').addEventListener('click',()=>{[['distance',25],['consumption',6.5],['price',38],['trips',20]].forEach(([x,v])=>$(x).value=v);$('roundtrip').checked=true;calc()});$('print').addEventListener('click',()=>window.print());calc()})();
+</script>
+</body></html>
