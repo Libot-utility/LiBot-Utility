@@ -4,15 +4,80 @@
   "hub_repository": "Libot-utility/LiBot-Utility",
   "canonical_domain": "https://libot.info",
   "tools": [
-    {"id":"01","slug":"energy-savings-calculator","name_cs":"Kalkulačka úspor energie","subdomain":"energie.libot.info","status":"planned"},
-    {"id":"02","slug":"pdf-converter","name_cs":"Převodník formátů PDF","subdomain":"pdf.libot.info","status":"planned"},
-    {"id":"03","slug":"net-salary-calculator-cz","name_cs":"Kalkulačka čisté mzdy 2026","subdomain":"mzda.libot.info","status":"planned"},
-    {"id":"04","slug":"password-generator","name_cs":"Generátor silných hesel","subdomain":"hesla.libot.info","status":"planned"},
-    {"id":"05","slug":"typing-speed-test","name_cs":"Test rychlosti psaní (WPM)","subdomain":"psani.libot.info","status":"planned"},
-    {"id":"06","slug":"currency-converter","name_cs":"Převodník měn v reálném čase","subdomain":"mena.libot.info","status":"planned"},
-    {"id":"07","slug":"qr-code-generator","name_cs":"Generátor QR kódů","subdomain":"qr.libot.info","status":"planned"},
-    {"id":"08","slug":"retirement-calculator-cz","name_cs":"Počítadlo dnů do důchodu","subdomain":"duchod.libot.info","status":"planned"},
-    {"id":"09","slug":"fuel-cost-calculator","name_cs":"Kalkulačka spotřeby paliva na trasu","subdomain":"palivo.libot.info","status":"planned"},
-    {"id":"10","slug":"email-validator","name_cs":"Validátor e-mailových adres","subdomain":"email.libot.info","status":"planned"}
+    {
+      "id": "01",
+      "slug": "energy-savings-calculator",
+      "name_cs": "Kalkulačka úspor energie",
+      "subdomain": "energie.libot.info",
+      "status": "preview_in_hub",
+      "path": "/tools/energy-savings-calculator/"
+    },
+    {
+      "id": "02",
+      "slug": "pdf-converter",
+      "name_cs": "Převodník formátů PDF",
+      "subdomain": "pdf.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "03",
+      "slug": "net-salary-calculator-cz",
+      "name_cs": "Kalkulačka čisté mzdy 2026",
+      "subdomain": "mzda.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "04",
+      "slug": "password-generator",
+      "name_cs": "Generátor silných hesel",
+      "subdomain": "hesla.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "05",
+      "slug": "typing-speed-test",
+      "name_cs": "Test rychlosti psaní (WPM)",
+      "subdomain": "psani.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "06",
+      "slug": "currency-converter",
+      "name_cs": "Převodník měn v reálném čase",
+      "subdomain": "mena.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "07",
+      "slug": "qr-code-generator",
+      "name_cs": "Generátor QR kódů",
+      "subdomain": "qr.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "08",
+      "slug": "retirement-calculator-cz",
+      "name_cs": "Počítadlo dnů do důchodu",
+      "subdomain": "duchod.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "09",
+      "slug": "fuel-cost-calculator",
+      "name_cs": "Kalkulačka spotřeby paliva na trasu",
+      "subdomain": "palivo.libot.info",
+      "status": "planned"
+    },
+    {
+      "id": "10",
+      "slug": "email-validator",
+      "name_cs": "Validátor e-mailových adres",
+      "subdomain": "email.libot.info",
+      "status": "planned"
+    }
+  ],
+  "notes": [
+    "HUB and first calculator are committed; production publishing awaits enabling GitHub Pages with GitHub Actions and DNS/HTTPS verification.",
+    "Remaining tools are planned; each will be moved into its own repository when repository creation is available."
   ]
 }
