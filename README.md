@@ -10,7 +10,7 @@ Hlavní rozcestník sady samostatných online nástrojů.
 
 ## Struktura
 - `index.html` – veřejný rozcestník
-- `tools.manifest.json` – strojově čitelný seznam deseti plánovaných aplikací
+- `tools.manifest.json` – strojově čitelný seznam deseti nástrojů\n- `tools/` – samostatné stránky nástrojů 01–10 (stav a omezení viz manifest)
 - `CNAME` – vlastní doména pro GitHub Pages
 - `privacy.html`, `terms.html` – právní dokumenty; před publikací doplnit skutečné údaje provozovatele a ověřit zpracování dat/cookies
 
