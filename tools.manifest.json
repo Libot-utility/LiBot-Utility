@@ -17,14 +17,16 @@
       "slug": "pdf-converter",
       "name_cs": "Převodník formátů PDF",
       "subdomain": "pdf.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/pdf-converter/"
     },
     {
       "id": "03",
       "slug": "net-salary-calculator-cz",
       "name_cs": "Kalkulačka čisté mzdy 2026",
       "subdomain": "mzda.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/net-salary-calculator-cz/"
     },
     {
       "id": "04",
@@ -47,7 +49,8 @@
       "slug": "currency-converter",
       "name_cs": "Převodník měn v reálném čase",
       "subdomain": "mena.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/currency-converter/"
     },
     {
       "id": "07",
@@ -62,7 +65,8 @@
       "slug": "retirement-calculator-cz",
       "name_cs": "Počítadlo dnů do důchodu",
       "subdomain": "duchod.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/retirement-calculator-cz/"
     },
     {
       "id": "09",
@@ -86,6 +90,7 @@
     "Remaining tools are planned; each will be moved into its own repository when repository creation is available.",
     "Tool 04 password generator implemented locally with Web Crypto API; no password transmission or storage.",
     "Tool 09 fuel cost calculator implemented in-browser; scenario estimate only.",
-    "Tools 05, 07 and 10 added as browser-side MVP pages; verify runtime and accessibility before production promotion."
+    "Tools 05, 07 and 10 added as browser-side MVP pages; verify runtime and accessibility before production promotion.",
+    "Tools 02, 03, 06 and 08 implemented as browser-side MVP pages; confirm runtime, legal calculations and external API availability before production promotion."
   ]
 }
