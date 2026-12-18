@@ -32,6 +32,12 @@
 </section>
 </div>
 <section class="cta" aria-labelledby="smartreflex-title"><h2 id="smartreflex-title">Co může pomoci omezit přehřívání střechy?</h2><p id="cta-result">Pokud řešíte vysoké teploty na střeše nebo v budově, nechte si nejprve posoudit skladbu a stav střechy. Modelový výsledek kalkulačky není předpovědí účinku konkrétního řešení.</p><p>Systém SMART Reflex využívá reflexní technologii pro omezení ohřevu střešního povrchu. Vhodnost a očekávaný přínos je nutné posoudit podle konkrétní střechy a provozu.</p><a href="https://smartsaveenergy.eu/reseni" target="_blank" rel="noopener noreferrer">Nezávazně posoudit střechu na Smart Save Energy →</a></section>
+<section class="cta contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Chcete výsledek nebo řešení probrat?</h2>
+<p>Pošlete nezávazný dotaz přímo na Smart Save Energy. E-mail se otevře ve vašem poštovním programu; před odesláním můžete zprávu upravit a sami ji potvrdit.</p>
+<p><strong>E-mail:</strong> <a href="mailto:tesar@smartsaveenergy.eu">tesar@smartsaveenergy.eu</a></p>
+<a id="email-query" href="mailto:tesar@smartsaveenergy.eu?subject=Dotaz%20z%20kalkula%C4%8Dky%20%C3%BAspor%20energie">Odeslat dotaz e-mailem →</a>
+</section>
 <div class="notice"><strong>Důležité upozornění:</strong> Jde o jednoduchý scénářový výpočet: úspora nákladů = spotřeba × cena × zadané procento. Nejde o energetický audit, nabídku dodavatele ani příslib dosažitelné úspory. Skutečný výsledek závisí na provozu, tarifu, počasí, účinnosti zařízení a dalších faktorech.</div>
 <section class="content" aria-labelledby="how-title">
 <h2 id="how-title">Jak funguje kalkulačka úspor energie?</h2>
@@ -50,11 +56,11 @@
 <div class="faq"><h3>Co potřebuji pro první posouzení střechy?</h3><p>Pomůže typ budovy, přibližná plocha, druh střešní krytiny nebo hydroizolace, fotografie a informace o problémech, které řešíte. Následně lze určit, zda má smysl podrobnější technická prohlídka.</p></div>
 </section>
 </main>
-<footer>Libot.info · Výpočty probíhají přímo ve vašem prohlížeči. Zadané hodnoty se nikam neodesílají.</footer>
+<footer>Libot.info · Výpočty probíhají přímo ve vašem prohlížeči. Zadané hodnoty se nikam neodesílají, pokud sami nekliknete na e-mailový dotaz a zprávu neodešlete.</footer>
 </div>
 <script>
 (()=>{const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(n);const num=n=>new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}).format(n)+' kWh';
 function calc(){const c=Number($('consumption').value),p=Number($('price').value),r=Number($('reduction').value);const valid=[c,p,r].every(Number.isFinite)&&c>=0&&p>=0&&r>=0&&r<=100;for(const id of ['current','newConsumption','newCost','saving','monthly'])$(id).textContent=valid?'—':'Zkontrolujte vstupy';if(!valid)return;const base=c*p,saved=base*r/100; $('current').textContent=fmt(base);$('newConsumption').textContent=num(c*(1-r/100));$('newCost').textContent=fmt(base-saved);$('saving').textContent=fmt(saved);$('monthly').textContent=fmt(saved/12);$('cta-result').textContent='Váš modelový scénář ukazuje možnou úsporu '+fmt(saved)+' za rok ('+fmt(saved/12)+' měsíčně). Nejde o garantovaný výsledek SMART Reflex. Pokud řešíte přehřívání střechy nebo budovy, nechte si posoudit konkrétní objekt.';}
-['consumption','price','reduction'].forEach(id=>$(id).addEventListener('input',calc));$('reset').addEventListener('click',()=>{$('consumption').value=12000;$('price').value=6.5;$('reduction').value=10;calc()});$('print').addEventListener('click',()=>window.print());calc();})();
+function updateMail(){const subject='Dotaz z kalkulačky úspor energie';const body='Dobrý den,\\n\\nRád/a bych se informoval/a o možnostech řešení.\\n\\nHodnoty z kalkulačky:\\nRoční spotřeba: '+$('consumption').value+' kWh\\nCena energie: '+$('price').value+' Kč/kWh\\nModelové snížení: '+$('reduction').value+' %\\nModelová roční úspora: '+$('saving').textContent+'\\n\\nMůj dotaz:\\n';$('email-query').href='mailto:tesar@smartsaveenergy.eu?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}\n['consumption','price','reduction'].forEach(id=>$(id).addEventListener('input',()=>{calc();updateMail()}));$('reset').addEventListener('click',()=>{$('consumption').value=12000;$('price').value=6.5;$('reduction').value=10;calc();updateMail()});$('print').addEventListener('click',()=>window.print());calc();updateMail();})();
 </script>
 </body></html>
