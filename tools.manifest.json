@@ -67,7 +67,8 @@
       "slug": "fuel-cost-calculator",
       "name_cs": "Kalkulačka spotřeby paliva na trasu",
       "subdomain": "palivo.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/fuel-cost-calculator/"
     },
     {
       "id": "10",
@@ -80,6 +81,7 @@
   "notes": [
     "HUB and first calculator are committed; production publishing awaits enabling GitHub Pages with GitHub Actions and DNS/HTTPS verification.",
     "Remaining tools are planned; each will be moved into its own repository when repository creation is available.",
-    "Tool 04 password generator implemented locally with Web Crypto API; no password transmission or storage."
+    "Tool 04 password generator implemented locally with Web Crypto API; no password transmission or storage.",
+    "Tool 09 fuel cost calculator implemented in-browser; scenario estimate only."
   ]
 }
