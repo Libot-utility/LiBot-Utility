@@ -31,7 +31,8 @@
       "slug": "password-generator",
       "name_cs": "Generátor silných hesel",
       "subdomain": "hesla.libot.info",
-      "status": "planned"
+      "status": "preview_in_hub",
+      "path": "/tools/password-generator/"
     },
     {
       "id": "05",
@@ -78,6 +79,7 @@
   ],
   "notes": [
     "HUB and first calculator are committed; production publishing awaits enabling GitHub Pages with GitHub Actions and DNS/HTTPS verification.",
-    "Remaining tools are planned; each will be moved into its own repository when repository creation is available."
+    "Remaining tools are planned; each will be moved into its own repository when repository creation is available.",
+    "Tool 04 password generator implemented locally with Web Crypto API; no password transmission or storage."
   ]
 }
