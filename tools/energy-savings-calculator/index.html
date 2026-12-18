@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulačka úspor energie | Libot.info</title>
+<meta name="description" content="Spočítejte orientační roční náklady na energii a modelovou úsporu podle vlastní spotřeby, ceny a očekávaného snížení spotřeby.">
+<link rel="canonical" href="https://libot.info/tools/energy-savings-calculator/">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#2b405b;--text:#eef4ff;--muted:#a9b8ce;--accent:#65d6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d3b53,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}.wrap{max-width:900px;margin:auto;padding:28px 20px 60px}a{color:var(--accent)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;font-size:1.2rem;text-decoration:none}.tag{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.04em;margin:16px 0}p{color:var(--muted)}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:28px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.field{display:grid;gap:7px;margin:17px 0}.field label{font-weight:650}.field small{color:var(--muted)}input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1525;color:var(--text);font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:2px}.result{border-bottom:1px solid var(--line);padding:14px 0}.result:last-child{border:0}.result span{display:block;color:var(--muted);font-size:.9rem}.result strong{font-size:1.55rem}.saving strong{color:var(--accent)}.notice{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.88rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#082018;font-weight:750;cursor:pointer}button.secondary{background:#263b55;color:var(--text)}footer{margin-top:30px;color:var(--muted);font-size:.86rem}@media(max-width:700px){.layout{grid-template-columns:1fr}.wrap{padding:20px 15px 40px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="/">libot.info</a><a href="/">← Všechny nástroje</a></header>
+<main>
+<div class="tag">Nástroj 01 · Energie</div>
+<h1>Kalkulačka úspor energie</h1>
+<p>Spočítejte si výchozí roční náklady a modelový dopad snížení spotřeby. Výsledek vychází pouze z hodnot, které sami zadáte.</p>
+<div class="layout">
+<section class="panel" aria-labelledby="inputs"><h2 id="inputs">Vaše vstupní údaje</h2>
+<div class="field"><label for="consumption">Roční spotřeba energie (kWh)</label><input id="consumption" type="number" min="0" step="1" value="12000"><small>Celková roční spotřeba, kterou chcete vyhodnotit.</small></div>
+<div class="field"><label for="price">Cena za 1 kWh (Kč)</label><input id="price" type="number" min="0" step="0.01" value="6.5"><small>Zadejte cenu podle své faktury; můžete zahrnout jen tu část ceny, kterou chcete porovnávat.</small></div>
+<div class="field"><label for="reduction">Modelové snížení spotřeby (%)</label><input id="reduction" type="number" min="0" max="100" step="0.1" value="10"><small>Scénář pro výpočet, nikoli garantovaná úspora.</small></div>
+<div class="actions"><button id="reset" class="secondary" type="button">Obnovit příklad</button><button id="print" type="button">Tisk / uložit PDF</button></div>
+</section>
+<section class="panel" aria-live="polite"><h2>Modelový výsledek</h2>
+<div class="result"><span>Současné roční náklady</span><strong id="current">—</strong></div>
+<div class="result"><span>Spotřeba po modelové změně</span><strong id="newConsumption">—</strong></div>
+<div class="result"><span>Náklady po modelové změně</span><strong id="newCost">—</strong></div>
+<div class="result saving"><span>Modelová roční úspora</span><strong id="saving">—</strong></div>
+<div class="result"><span>Modelová měsíční úspora</span><strong id="monthly">—</strong></div>
+</section>
+</div>
+<div class="notice"><strong>Důležité upozornění:</strong> Jde o jednoduchý scénářový výpočet: úspora nákladů = spotřeba × cena × zadané procento. Nejde o energetický audit, nabídku dodavatele ani příslib dosažitelné úspory. Skutečný výsledek závisí na provozu, tarifu, počasí, účinnosti zařízení a dalších faktorech.</div>
+</main>
+<footer>Libot.info · Výpočty probíhají přímo ve vašem prohlížeči. Zadané hodnoty se nikam neodesílají.</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(n);const num=n=>new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}).format(n)+' kWh';
+function calc(){const c=Number($('consumption').value),p=Number($('price').value),r=Number($('reduction').value);const valid=[c,p,r].every(Number.isFinite)&&c>=0&&p>=0&&r>=0&&r<=100;for(const id of ['current','newConsumption','newCost','saving','monthly'])$(id).textContent=valid?'—':'Zkontrolujte vstupy';if(!valid)return;const base=c*p,saved=base*r/100; $('current').textContent=fmt(base);$('newConsumption').textContent=num(c*(1-r/100));$('newCost').textContent=fmt(base-saved);$('saving').textContent=fmt(saved);$('monthly').textContent=fmt(saved/12);}
+['consumption','price','reduction'].forEach(id=>$(id).addEventListener('input',calc));$('reset').addEventListener('click',()=>{$('consumption').value=12000;$('price').value=6.5;$('reduction').value=10;calc()});$('print').addEventListener('click',()=>window.print());calc();})();
+</script>
+</body></html>
