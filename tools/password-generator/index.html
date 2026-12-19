@@ -20,7 +20,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}input[typ
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:18px;color:var(--muted);font-size:.9rem}
 footer{margin-top:32px;color:var(--muted);font-size:.86rem}
 @media(max-width:620px){.wrap{padding:20px 15px 40px}.controls{grid-template-columns:1fr}.output{flex-direction:column}.panel{padding:18px}}
-</style>
+.editorial{margin-top:30px}.editorial h2{margin:28px 0 8px;font-size:1.45rem}.editorial h3{margin:20px 0 5px;font-size:1.08rem}.editorial p{color:var(--muted)}.faq{border-top:1px solid var(--line);padding:14px 0}.faq h3{margin:0 0 5px}</style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2095146174168206"
      crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-2095146174168206">
@@ -56,6 +56,7 @@ footer{margin-top:32px;color:var(--muted);font-size:.86rem}
 </ul>
 <p class="muted">Generátor používá Web Crypto API dostupné v zabezpečeném kontextu (HTTPS nebo localhost). Pokud prohlížeč kryptografický generátor neposkytuje, heslo nevytvoří.</p>
 </section>
+<section class="editorial"><h2>Proč potřebujete silné a jedinečné heslo</h2><p>Většina útoků na účty nestojí na prolomení šifrování, ale na uhodnutí slabého hesla nebo na opakovaném použití hesla, které uniklo z jiné služby. Silné heslo je dlouhé, náhodné a pro každý účet jiné. Tento generátor vytváří hesla pomocí kryptografického generátoru vašeho prohlížeče (Web Crypto API), takže výsledek je skutečně náhodný a nepředvídatelný. Heslo vzniká lokálně ve vašem zařízení, nikam se neodesílá a stránka ho neukládá.</p><h3>Jak generátor nastavit</h3><p>Zvolte délku hesla – doporučujeme alespoň 16 znaků, pro důležité účty 20 a více. Vyberte skupiny znaků: malá a velká písmena, číslice a speciální znaky. Pokud budete heslo přepisovat ručně, zapněte vynechání podobných znaků, jako jsou O a 0 nebo l a I, abyste se nespletli. Vygenerované heslo si zkopírujte tlačítkem a uložte do správce hesel.</p><h3>Zásady bezpečného používání</h3><p>Pro každý účet používejte jiné heslo; jedno uniklé heslo pak neohrozí ostatní účty. U důležitých účtů zapněte vícefaktorové ověření. Hesla ukládejte do důvěryhodného správce hesel, ne do běžného textového souboru nebo poznámek v telefonu. Délka a jedinečnost hesla jsou důležitější než pravidelné mechanické obměňování bez důvodu – heslo měňte hlavně tehdy, když máte podezření na únik.</p><h3>Časté dotazy</h3><div class="faq"><h3>Vidí někdo moje vygenerované heslo?</h3><p>Ne. Generování probíhá pouze ve vašem prohlížeči a heslo se nikam neposílá ani neukládá.</p></div><div class="faq"><h3>Jak dlouhé heslo stačí?</h3><p>Pro běžné účty alespoň 16 znaků, pro e-mail, banku a správce hesel 20 a více znaků včetně speciálních znaků.</p></div><div class="faq"><h3>Co když mi služba speciální znaky nepovolí?</h3><p>Vypněte speciální znaky a heslo prodlužte – délka spolehlivě nahradí menší sadu znaků.</p></div></section>
 </main>
 <footer><a href="/">Libot.info</a> · Generování probíhá pouze ve vašem zařízení.</footer>
 </div>
