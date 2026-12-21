@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vytvořte silné náhodné heslo přímo ve svém zařízení. Hesla se nikam neodesílají ani neukládají.">
+<link rel="canonical" href="https://libot.info/tools/password-generator/">
+<title>Generátor silných hesel | Libot.info</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#2b405b;--text:#eef4ff;--muted:#a9b8ce;--accent:#65d6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d3b53,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:26px 20px 60px}a{color:var(--accent)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;font-size:1.2rem;text-decoration:none}
+.tag{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 8px}p,.muted{color:var(--muted)}
+.panel{margin-top:24px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.output{display:flex;gap:10px;margin:12px 0}.output input{min-width:0;flex:1;font:600 1.05rem ui-monospace,monospace;letter-spacing:.03em}
+input[type=text],input[type=number]{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b1525;color:var(--text)}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:#082018;font-weight:750;cursor:pointer}button.secondary{background:#263b55;color:var(--text)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:22px}.field{padding:10px 0}.field label{display:flex;align-items:center;gap:9px;font-weight:600}.field small{display:block;color:var(--muted);margin:5px 0 0 27px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}input[type=range]{width:100%;accent-color:var(--accent)}
+.meter{height:9px;background:#263b55;border-radius:99px;overflow:hidden;margin:12px 0 5px}.meter span{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:18px;color:var(--muted);font-size:.9rem}
+footer{margin-top:32px;color:var(--muted);font-size:.86rem}
+@media(max-width:620px){.wrap{padding:20px 15px 40px}.controls{grid-template-columns:1fr}.output{flex-direction:column}.panel{padding:18px}}
+.editorial{margin-top:30px}.editorial h2{margin:28px 0 8px;font-size:1.45rem}.editorial h3{margin:20px 0 5px;font-size:1.08rem}.editorial p{color:var(--muted)}.faq{border-top:1px solid var(--line);padding:14px 0}.faq h3{margin:0 0 5px}</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2095146174168206"
+     crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2095146174168206">
+</head>
+<body><nav style="display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #223"><a href="/">Libot.info</a><a href="/#nastroje">Nástroje</a><a href="/about.html">O projektu</a><a href="/contact.html">Kontakt</a></nav><div class="wrap">
+<header><a class="brand" href="/">libot.info</a><a href="/">← Všechny nástroje</a></header>
+<main>
+<div class="tag">Nástroj 04 · Bezpečnost</div>
+<h1>Generátor silných hesel</h1>
+<p>Vytvořte náhodné heslo podle délky a použitých znaků. Generování probíhá lokálně ve vašem prohlížeči.</p>
+<section class="panel" aria-labelledby="result-title">
+<h2 id="result-title">Vygenerované heslo</h2>
+<div class="output"><input id="password" type="text" readonly autocomplete="off" spellcheck="false" aria-label="Vygenerované heslo" placeholder="Klikněte na Vygenerovat"><button id="copy" class="secondary" type="button">Kopírovat</button></div>
+<div class="meter" aria-hidden="true"><span id="meter"></span></div><div id="strength" class="muted" aria-live="polite">Zvolte parametry a vygenerujte heslo.</div>
+<div class="controls">
+<div class="field"><label for="length">Délka hesla: <strong id="length-value">20</strong> znaků</label><input id="length" type="range" min="8" max="64" value="20"></div>
+<div class="field"><label for="exclude"><input id="exclude" type="checkbox" checked> Vynechat podobné znaky</label><small>Například O a 0, l a I.</small></div>
+<div class="field"><label for="lower"><input id="lower" type="checkbox" checked> Malá písmena (a–z)</label></div>
+<div class="field"><label for="upper"><input id="upper" type="checkbox" checked> Velká písmena (A–Z)</label></div>
+<div class="field"><label for="numbers"><input id="numbers" type="checkbox" checked> Číslice (0–9)</label></div>
+<div class="field"><label for="symbols"><input id="symbols" type="checkbox" checked> Speciální znaky</label><small>Například ! # $ % &amp; *</small></div>
+</div>
+<div class="actions"><button id="generate" type="button">Vygenerovat heslo</button><button id="again" class="secondary" type="button">Vygenerovat další</button></div>
+<div id="message" class="notice" role="status">Heslo se vytváří pomocí kryptografického generátoru prohlížeče. Nikam se neodesílá a tato stránka ho neukládá.</div>
+</section>
+<section class="panel">
+<h2>Jak nástroj používat bezpečně</h2>
+<ul class="muted">
+<li>Pro každý účet používejte jiné heslo.</li>
+<li>U důležitých účtů zapněte vícefaktorové ověření.</li>
+<li>Hesla ukládejte do důvěryhodného správce hesel, ne do běžného textového souboru.</li>
+<li>Délka hesla a jeho jedinečnost jsou důležitější než pravidelné mechanické obměňování bez důvodu.</li>
+</ul>
+<p class="muted">Generátor používá Web Crypto API dostupné v zabezpečeném kontextu (HTTPS nebo localhost). Pokud prohlížeč kryptografický generátor neposkytuje, heslo nevytvoří.</p>
+</section>
+<section class="editorial"><h2>Proč potřebujete silné a jedinečné heslo</h2><p>Většina útoků na účty nestojí na prolomení šifrování, ale na uhodnutí slabého hesla nebo na opakovaném použití hesla, které uniklo z jiné služby. Silné heslo je dlouhé, náhodné a pro každý účet jiné. Tento generátor vytváří hesla pomocí kryptografického generátoru vašeho prohlížeče (Web Crypto API), takže výsledek je skutečně náhodný a nepředvídatelný. Heslo vzniká lokálně ve vašem zařízení, nikam se neodesílá a stránka ho neukládá.</p><h3>Jak generátor nastavit</h3><p>Zvolte délku hesla – doporučujeme alespoň 16 znaků, pro důležité účty 20 a více. Vyberte skupiny znaků: malá a velká písmena, číslice a speciální znaky. Pokud budete heslo přepisovat ručně, zapněte vynechání podobných znaků, jako jsou O a 0 nebo l a I, abyste se nespletli. Vygenerované heslo si zkopírujte tlačítkem a uložte do správce hesel.</p><h3>Zásady bezpečného používání</h3><p>Pro každý účet používejte jiné heslo; jedno uniklé heslo pak neohrozí ostatní účty. U důležitých účtů zapněte vícefaktorové ověření. Hesla ukládejte do důvěryhodného správce hesel, ne do běžného textového souboru nebo poznámek v telefonu. Délka a jedinečnost hesla jsou důležitější než pravidelné mechanické obměňování bez důvodu – heslo měňte hlavně tehdy, když máte podezření na únik.</p><h3>Časté dotazy</h3><div class="faq"><h3>Vidí někdo moje vygenerované heslo?</h3><p>Ne. Generování probíhá pouze ve vašem prohlížeči a heslo se nikam neposílá ani neukládá.</p></div><div class="faq"><h3>Jak dlouhé heslo stačí?</h3><p>Pro běžné účty alespoň 16 znaků, pro e-mail, banku a správce hesel 20 a více znaků včetně speciálních znaků.</p></div><div class="faq"><h3>Co když mi služba speciální znaky nepovolí?</h3><p>Vypněte speciální znaky a heslo prodlužte – délka spolehlivě nahradí menší sadu znaků.</p></div></section>
+</main>
+<section><h2>Jak nástroj používat</h2><p>Nejprve si připravte podklady a zkontrolujte jednotky. Vyplňujte jednotlivá pole postupně a ověřte, že zadané hodnoty odpovídají zamýšlenému scénáři. Spusťte výpočet a přečtěte si nejen hlavní výsledek, ale také vysvětlení a upozornění. Při porovnávání variant měňte vždy jen jednu hodnotu, abyste poznali, co výsledek ovlivnilo. Uložte si vstupní hodnoty, pokud se k výpočtu budete chtít vrátit.</p><h2>Příklad z praxe</h2><p>Dlouhé heslo je užitečné pouze tehdy, pokud není předvídatelné a neopakujete ho na dalších službách. Běžné fráze, jména, data narození a jednoduché náhrady znaků útočné programy snadno zkoušejí. Vytvořte samostatné heslo pro každý účet a ukládejte je do důvěryhodného správce hesel. Zvlášť chraňte hlavní e-mail, protože přes něj lze obnovovat přístup k dalším službám. Správce zabezpečte silným hlavním heslem a vícefaktorovým ověřením. Záložní kódy uložte odděleně, ale bezpečně. Pokud obdržíte nevyžádaný jednorázový kód, nikomu ho nesdělujte. Při podezření na únik změňte heslo z důvěryhodného zařízení, ukončete neznámé relace a zkontrolujte obnovovací údaje. Silné heslo samo o sobě neochrání před phishingem, proto vždy ověřujte doménu přihlašovací stránky.</p><h2>Časté dotazy</h2><p>Je lepší heslo s mnoha symboly? Důležitá je i délka a náhodnost. Stačí jedno heslo pro více účtů? Ne, každý účet potřebuje vlastní. Co při úniku? Heslo změňte a ukončete relace.</p><h2>Na co si dát pozor</h2><p>Dlouhé heslo je užitečné pouze tehdy, pokud není předvídatelné a neopakujete ho na dalších službách. Běžné fráze, jména, data narození a jednoduché náhrady znaků útočné programy snadno zkoušejí. Vytvořte samostatné heslo pro každý účet a ukládejte je do důvěryhodného správce hesel. Zvlášť chraňte hlavní e-mail, protože přes něj lze obnovovat přístup k dalším službám. Správce zabezpečte silným hlavním heslem a vícefaktorovým ověřením. Záložní kódy uložte odděleně, ale bezpečně. Pokud obdržíte nevyžádaný jednorázový kód, nikomu ho nesdělujte. Při podezření na únik změňte heslo z důvěryhodného zařízení, ukončete neznámé relace a zkontrolujte obnovovací údaje. Silné heslo samo o sobě neochrání před phishingem, proto vždy ověřujte doménu přihlašovací stránky.</p><p>Výsledek závisí na kvalitě vstupních údajů a na okolnostech, které nástroj nemusí znát. Před důležitým rozhodnutím ověřte právní, daňové, finanční nebo technické informace u odpovídajícího odborného zdroje. Při práci s osobními údaji dbejte na zabezpečení zařízení a ukládání souborů.</p></section><section><h2>Další nástroje</h2><ul><li><a href="/tools/energy-savings-calculator/">Kalkulačka úspor energie</a></li><li><a href="/tools/pdf-converter/">PDF převodník</a></li><li><a href="/tools/net-salary-calculator-cz/">Kalkulačka čisté mzdy 2026</a></li><li><a href="/tools/typing-speed-test/">Test rychlosti psaní</a></li><li><a href="/tools/currency-converter/">Převodník měn</a></li><li><a href="/tools/qr-code-generator/">Generátor QR kódů</a></li><li><a href="/tools/retirement-calculator-cz/">Kalkulačka důchodového věku</a></li><li><a href="/tools/fuel-cost-calculator/">Kalkulačka nákladů na palivo</a></li><li><a href="/tools/email-validator/">Validátor e-mailové adresy</a></li></ul></section><footer style="padding:16px;border-top:1px solid #223;margin-top:32px"><p>Libot.info · Praktické online nástroje zdarma</p><p><a href="/">Hlavní stránka</a> · <a href="/about.html">O projektu</a> · <a href="/contact.html">Kontakt</a> · <a href="/privacy.html">Ochrana osobních údajů</a> · <a href="/terms.html">Podmínky použití</a> · <a href="/operator.html">Provozovatel</a></p></footer>
+</div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const groups={lower:'abcdefghijkmnopqrstuvwxyz',upper:'ABCDEFGHJKLMNPQRSTUVWXYZ',numbers:'23456789',symbols:'!#$%&()*+,-./:;=?@[]^_{|}~'};
+function randomIndex(max){
+ const limit=Math.floor(4294967296/max)*max;
+ const a=new Uint32Array(1);
+ do{crypto.getRandomValues(a)}while(a[0]>=limit);
+ return a[0]%max;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=randomIndex(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function generate(){
+ if(!globalThis.crypto||!crypto.getRandomValues){$('message').textContent='Tento prohlížeč neposkytuje bezpečný generátor. Otevřete stránku přes HTTPS.';return}
+ let selected=['lower','upper','numbers','symbols'].filter(k=>$(k).checked);
+ if(!selected.length){$('message').textContent='Vyberte alespoň jednu skupinu znaků.';return}
+ const excluded='0O1Il';
+ let sets=selected.map(k=>groups[k]);
+ if($('exclude').checked)sets=sets.map(s=>Array.from(s).filter(c=>!excluded.includes(c)).join(''));
+ const all=sets.join('');
+ const length=Number($('length').value);
+ if(!all||sets.some(s=>!s.length)){ $('message').textContent='Zvolená kombinace znaků není platná.';return}
+ const chars=sets.map(s=>s[randomIndex(s.length)]);
+ while(chars.length<length)chars.push(all[randomIndex(all.length)]);
+ shuffle(chars);
+ const password=chars.join('');
+ $('password').value=password;
+ const pool=all.length;
+ const bits=length*Math.log2(pool);
+ const score=bits>=100?4:bits>=75?3:bits>=50?2:1;
+ const labels=['','Slabší kombinace','Střední odolnost','Silné heslo','Velmi silné heslo'];
+ $('strength').textContent=labels[score]+' · přibližná entropie '+Math.round(bits)+' bitů';
+ $('meter').style.width=(score*25)+'%';
+ $('message').textContent='Nové heslo bylo vytvořeno pouze v tomto prohlížeči. Po zkopírování jej bezpečně uložte do správce hesel.';
+}
+$('length').addEventListener('input',()=>{$('length-value').textContent=$('length').value});
+['lower','upper','numbers','symbols','exclude'].forEach(id=>$(id).addEventListener('change',()=>{}));
+$('generate').addEventListener('click',generate);$('again').addEventListener('click',generate);
+$('copy').addEventListener('click',async()=>{
+ const value=$('password').value;if(!value){$('message').textContent='Nejprve vygenerujte heslo.';return}
+ try{await navigator.clipboard.writeText(value);$('message').textContent='Heslo bylo zkopírováno do schránky.'}
+ catch(e){$('password').focus();$('password').select();$('message').textContent='Automatické kopírování není dostupné. Heslo je označené – zkopírujte ho ručně.'}
+});
+generate();
+})();
+</script>
+</body></html>
